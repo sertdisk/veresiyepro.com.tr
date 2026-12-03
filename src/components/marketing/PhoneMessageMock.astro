@@ -1,0 +1,259 @@
+---
+/**
+ * QR bölümü için telefon/WhatsApp mesaj simülasyonu.
+ * Ürünün gerçek akışını (hazır bakiye + vade metni) gösteren dekoratif temsildir.
+ */
+---
+
+<div class="phone-mock" aria-hidden="true">
+  <div class="phone-mock__frame">
+    <div class="phone-mock__notch"></div>
+    <div class="phone-mock__screen">
+      <div class="phone-mock__head">
+        <span class="phone-mock__back">‹</span>
+        <span class="phone-mock__avatar">MD</span>
+        <span class="phone-mock__who">
+          <span class="phone-mock__name">Mehmet Demir</span>
+          <span class="phone-mock__status">çevrimiçi</span>
+        </span>
+        <span class="phone-mock__icons">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M8.2 4.5 10 8.2l-2 1.6a12 12 0 0 0 6.2 6.2l1.6-2 3.7 1.8v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 6.7a2 2 0 0 1 2-2.2z" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="phone-mock__body">
+        <p class="phone-mock__day">BUGÜN</p>
+
+        <div class="phone-mock__bubble phone-mock__bubble--out">
+          <span class="phone-mock__sender">Huma Bilişim</span>
+          Sayın Mehmet Demir, 900₺ tutarındaki taksit ödemeniz için ödeme yapmanızı rica ederiz.
+          Vadesi 22.10.2026, 40 gün gecikmiş.
+          <span class="phone-mock__meta">09:41 <span class="phone-mock__ticks">✓✓</span></span>
+        </div>
+
+        <div class="phone-mock__bubble phone-mock__bubble--in">
+          Bilgi için teşekkürler, yarın ödeyeceğim.
+          <span class="phone-mock__meta">09:44</span>
+        </div>
+
+        <div class="phone-mock__quick">
+          <span>Teşekkürler</span>
+          <span>Tamam</span>
+        </div>
+      </div>
+
+      <div class="phone-mock__input">
+        <span class="phone-mock__field">Mesaj yazın</span>
+        <span class="phone-mock__send">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 20.5 21 12 3 3.5 5.6 12z" />
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone-mock {
+    width: 208px;
+    filter: drop-shadow(0 26px 44px rgb(3 12 30 / 0.55));
+  }
+
+  .phone-mock__frame {
+    position: relative;
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #1b2740, #0a1120);
+    border: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .phone-mock__notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 12px;
+    border-radius: 0 0 10px 10px;
+    background: #0a1120;
+    z-index: 3;
+  }
+
+  .phone-mock__screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 342px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #e9e3da;
+  }
+
+  .phone-mock__head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 1.15rem 0.55rem 0.5rem;
+    background: #075e54;
+    color: #fff;
+  }
+
+  .phone-mock__back {
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  .phone-mock__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    flex: none;
+  }
+
+  .phone-mock__who {
+    display: grid;
+    line-height: 1.2;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .phone-mock__name {
+    font-size: 0.625rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .phone-mock__status {
+    font-size: 0.5rem;
+    opacity: 0.75;
+  }
+
+  .phone-mock__icons {
+    display: inline-flex;
+    opacity: 0.85;
+  }
+
+  .phone-mock__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.6rem 0.5rem;
+    overflow: hidden;
+    background-image: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.55));
+  }
+
+  .phone-mock__day {
+    align-self: center;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.8);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #6b7280;
+  }
+
+  .phone-mock__bubble {
+    position: relative;
+    max-width: 92%;
+    padding: 0.4rem 0.5rem 0.3rem;
+    border-radius: 10px;
+    font-size: 0.5625rem;
+    line-height: 1.45;
+    color: #1f2937;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+  }
+
+  .phone-mock__bubble--out {
+    align-self: flex-end;
+    background: #d9fdd3;
+    border-top-right-radius: 3px;
+  }
+
+  .phone-mock__bubble--in {
+    align-self: flex-start;
+    background: #fff;
+    border-top-left-radius: 3px;
+  }
+
+  .phone-mock__sender {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.5rem;
+    font-weight: 700;
+    color: #075e54;
+  }
+
+  .phone-mock__meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    margin-top: 0.1rem;
+    font-size: 0.4375rem;
+    color: #6b7280;
+  }
+
+  .phone-mock__ticks {
+    color: #34b7f1;
+    font-size: 0.5rem;
+  }
+
+  .phone-mock__quick {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: flex-end;
+    margin-top: 0.1rem;
+  }
+
+  .phone-mock__quick span {
+    padding: 0.15rem 0.35rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.9);
+    border: 1px solid rgb(7 94 84 / 0.18);
+    font-size: 0.4375rem;
+    color: #075e54;
+  }
+
+  .phone-mock__input {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.45rem 0.5rem;
+    background: #e9e3da;
+  }
+
+  .phone-mock__field {
+    flex: 1;
+    padding: 0.3rem 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.5rem;
+    color: #9ca3af;
+  }
+
+  .phone-mock__send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #075e54;
+    color: #fff;
+    flex: none;
+  }
+</style>

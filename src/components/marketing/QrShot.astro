@@ -1,0 +1,94 @@
+---
+import PhoneMessageMock from './PhoneMessageMock.astro';
+---
+
+<figure class="qr-shot">
+  <div class="qr-shot__layout">
+    <div class="qr-shot__phone">
+      <PhoneMessageMock />
+    </div>
+    <div class="qr-shot__frame">
+      <img
+        src="/images/screenshots/qr-gecikmis-odeme.webp"
+        srcset="/images/screenshots/qr-gecikmis-odeme-480.webp 480w, /images/screenshots/qr-gecikmis-odeme-768.webp 768w, /images/screenshots/qr-gecikmis-odeme.webp 1039w"
+        sizes="(max-width: 720px) 100vw, 50vw"
+        width="1039"
+        height="811"
+        alt="Veresiye Pro ödeme isteme penceresi: hazır mesaj metni, WhatsApp ve SMS seçenekleri, telefonla okutulacak QR kod."
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+  <figcaption class="qr-shot__caption">
+    Gerçek uygulama ekranı — demo verileriyle.
+  </figcaption>
+</figure>
+
+<style>
+  .qr-shot {
+    margin: 0;
+  }
+
+  /* Telefon solda ayrı kolonda durur; QR panelini hiçbir koşulda kapatmaz. */
+  .qr-shot__layout {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.85rem;
+  }
+
+  .qr-shot__frame {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 34px 80px -34px rgb(3 12 30 / 0.72);
+  }
+
+  .qr-shot__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .qr-shot__phone {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: 168px;
+    transform: scale(0.8077);
+    transform-origin: bottom left;
+  }
+
+  .qr-shot__caption {
+    margin-top: 0.75rem;
+    font-size: var(--text-xs);
+    color: rgb(214 224 240 / 0.62);
+    text-align: center;
+  }
+
+  @media (max-width: 1080px) {
+    .qr-shot__layout {
+      gap: 0.55rem;
+    }
+
+    .qr-shot__phone {
+      width: 146px;
+      transform: scale(0.702);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .qr-shot__phone {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .qr-shot__frame {
+      border-radius: 10px;
+    }
+  }
+</style>

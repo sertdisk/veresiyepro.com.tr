@@ -12,17 +12,23 @@ const year = new Date().getFullYear();
     <div class="site-footer__brand">
       <SiteBrand width={30} />
       <p class="site-footer__desc">
-        Küçük işletmeler, esnaflar ve serbest çalışanlar için offline-first Windows veresiye
-        programı ve alacak takip yazılımı.
+        KOBİ'ler için veresiye ve cari takip programı.
       </p>
-      <p class="site-footer__contact">
-        <span>Destek</span>
-        <a href={`mailto:${LINKS.contactEmail}`}>{LINKS.contactEmail}</a>
-      </p>
-      <ul class="site-footer__chips">
-        <li>Windows 10 &amp; 11</li>
-        <li>Masaüstü uygulaması</li>
-      </ul>
+      <address class="site-footer__contact">
+        <span class="site-footer__contact-title">Destek</span>
+        <a href={LINKS.phoneHref}>
+          <span>Telefon</span>
+          {LINKS.phoneDisplay}
+        </a>
+        <a href={LINKS.whatsapp} target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+          +90 553 088 00 37
+        </a>
+        <a href={`mailto:${LINKS.contactEmail}`}>
+          <span>E-posta</span>
+          {LINKS.contactEmail}
+        </a>
+      </address>
     </div>
 
     {
@@ -49,7 +55,7 @@ const year = new Date().getFullYear();
 
   <div class="container site-footer__bottom">
     <p>© {year} {SITE.name}. Tüm hakları saklıdır.</p>
-    <p>Windows masaüstü uygulaması · Windows 10 ve Windows 11 ile tam uyumlu</p>
+    <p>Windows masaüstü uygulaması · Windows 10 ve Windows 11 x64 ile tam uyumlu</p>
   </div>
 </footer>
 
@@ -103,15 +109,15 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
+    display: grid;
+    gap: 0.4rem;
     margin-top: var(--space-4);
+    max-width: 100%;
+    font-style: normal;
     font-size: var(--text-sm);
   }
 
-  .site-footer__contact span {
+  .site-footer__contact-title {
     font-size: var(--text-xs);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -119,12 +125,29 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__contact a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    width: fit-content;
+    max-width: 100%;
     color: var(--color-cyan-300);
+    line-height: 1.5;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
-  .site-footer__contact a:hover {
+  .site-footer__contact a span {
+    flex: none;
+    min-width: 4.4rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: rgb(214 224 240 / 0.5);
+  }
+
+  .site-footer__contact a:hover,
+  .site-footer__contact a:focus-visible {
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .site-footer__chips {

@@ -13,12 +13,12 @@ import { SECURITY_CARDS } from '../../data/marketing';
         <p class="security__eyebrow">
           <span class="security__index">07</span>
           <span class="security__rule" aria-hidden="true"></span>
-          Gizlilik &amp; kesintisiz çalışma
+          Güvenli altyapı ve kesintisiz çalışma
         </p>
-        <h2 class="security__title">İnternetsiz çalışan veresiye programı: veriniz sizde kalır.</h2>
+        <h2 class="security__title">İşletmenizin finansal takibi kesintiye uğramasın, verileriniz güvende kalsın.</h2>
         <p class="security__lead">
-          Veresiye kayıtlarınız bilgisayarınızdaki şifreli yerel veritabanında tutulur. İnternetiniz
-          tamamen kesilse bile kayıt, tahsilat, taksit ve analiz işlemlerinizi eksiksiz sürdürürsünüz.
+          İnternet kesintilerinden bilgisayar arızalarına kadar, finansal kayıtlarınızın korunması ve
+          işinizin devam etmesi için güvenli bir altyapı.
         </p>
       </div>
 
@@ -56,10 +56,15 @@ import { SECURITY_CARDS } from '../../data/marketing';
       }
     </div>
 
+    <p class="security__note">
+      Lisans doğrulaması, dosya sağlığı kontrolü ve sunucu yedeği internet gerektirir.
+    </p>
+
     <ul class="security__footer">
-      <li><Icon name="wifi-off" size={15} /> Bağlantı olmadan tam işlev</li>
-      <li><Icon name="database" size={15} /> Yerel + bulut iki katmanlı yedek</li>
-      <li><Icon name="lock" size={15} /> Lisans bitse de veri erişimi sürer</li>
+      <li><Icon name="wifi-off" size={15} /> Çalışmanız internet kesintilerinden etkilenmez</li>
+      <li><Icon name="lock" size={15} /> Şifreli yerel veritabanı</li>
+      <li><Icon name="cloud" size={15} /> Otomatik yerel ve uzak sunucu yedekleri</li>
+      <li><Icon name="database" size={15} /> Lisans sona erse de yerel verilere erişim</li>
     </ul>
   </div>
 </section>
@@ -291,6 +296,13 @@ import { SECURITY_CARDS } from '../../data/marketing';
     font-size: var(--text-sm);
     line-height: 1.62;
     color: rgb(226 234 248 / 0.66);
+  }
+
+  .security__note {
+    margin-top: var(--space-6);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: rgb(226 234 248 / 0.45);
   }
 
   .security__footer {

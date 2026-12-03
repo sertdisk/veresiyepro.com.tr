@@ -1,47 +1,55 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from './Icon.astro';
-import { LINKS, PRICING } from '../../data/site';
+import { LINKS } from '../../data/site';
 ---
 
 <section class="final">
   <div class="final__grid" aria-hidden="true"></div>
   <div class="final__glow" aria-hidden="true"></div>
 
-  <div class="container final__inner">
-    <div class="final__copy">
-      <p class="final__eyebrow">
-        <span class="final__dot" aria-hidden="true"></span>
-        Bugün başlayın
-      </p>
-      <h2 class="final__title">
-        Veresiyeyi defterden çıkarın,
-        <span>planla yönetin.</span>
-      </h2>
-      <p class="final__lead">
-        Veresiye Pro Premium ile geciken tahsilatları görün, bugünün işlerini kaçırmayın ve nakit
-        akışınızı güvenceye alın. Windows masaüstü uygulaması, internetsiz çalışır.
-      </p>
-      <ul class="final__chips">
-        <li>Windows 10 &amp; 11</li>
-        <li>İnternetsiz çalışma</li>
-        <li>İlk yıl {PRICING.firstYear}</li>
-      </ul>
+  <div class="container">
+    <div class="final__inner">
+      <div class="final__copy">
+        <p class="final__eyebrow">
+          <span class="final__dot" aria-hidden="true"></span>
+          Ücretsiz deneyin
+        </p>
+        <h2 class="final__title">
+          Önce ücretsiz deneyin,
+          <span>içiniz rahat olsun.</span>
+        </h2>
+        <p class="final__lead">
+          Veresiye Pro'yu ücretsiz indirin; kayıt olmadan ve ücret ödemeden demo modu ile premium
+          özellikleri deneyin. Premium'a geçmek isterseniz 1 ay iade güvencesiyle içiniz rahat olsun.
+        </p>
+        <ul class="final__chips">
+          <li>Kayıt yok</li>
+          <li>Ücret yok</li>
+          <li>Demo var</li>
+        </ul>
+      </div>
+
+      <div class="final__actions">
+        <Button variant="primary" size="lg" href={LINKS.downloadPage}>
+          <Icon name="download" size={17} />
+          Ücretsiz indir
+        </Button>
+        <Button variant="glass" size="lg" href="/#premium">
+          Premium lisansı incele
+          <Icon name="arrow-right" size={17} />
+        </Button>
+        <p class="final__guarantee">
+          <Icon name="shield" size={14} />
+          1 ay sebep göstermeden iade güvencesi
+        </p>
+      </div>
     </div>
 
-    <div class="final__actions">
-      <Button variant="gold" size="lg" href={LINKS.panelSignup} external>
-        Premium lisans satın al
-        <Icon name="arrow-right" size={17} />
-      </Button>
-      <Button variant="glass" size="lg" href={LINKS.download} external>
-        <Icon name="download" size={17} />
-        Windows kurulumunu indir
-      </Button>
-      <p class="final__note">
-        Lisans panelden başlatılır · Kurulumdan sonra tüm kayıtlar yerel olarak sizde kalır
-      </p>
-    </div>
+    <p class="final__note">
+      İlk yıl premium lisans alımlarında 1 ay iade. Demo, sunucu yedeği hariç premium deneyimi
+      gösterir.
+    </p>
   </div>
 </section>
 
@@ -172,12 +180,36 @@ import { LINKS, PRICING } from '../../data/site';
     width: 100%;
   }
 
-  .final__note {
+  .final__guarantee {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(245 158 11 / 0.32);
+    background: rgb(245 158 11 / 0.12);
     font-size: var(--text-xs);
-    line-height: 1.55;
+    font-weight: 650;
+    line-height: 1.4;
+    color: #fcd34d;
+  }
+
+  .final__guarantee :global(svg) {
+    flex: none;
+    color: var(--color-gold);
+  }
+
+  .final__note {
+    max-width: 70rem;
+    margin: var(--space-6) auto 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: var(--text-xs);
+    line-height: 1.6;
     text-align: center;
-    color: rgb(226 234 248 / 0.48);
-    margin-top: 0.25rem;
+    color: rgb(226 234 248 / 0.56);
   }
 
   @media (max-width: 960px) {
@@ -199,13 +231,12 @@ import { LINKS, PRICING } from '../../data/site';
   }
 
   @media (max-width: 480px) {
-    .final__chips {
-      display: grid;
-      justify-items: start;
-    }
-
     .final__actions {
       padding: var(--space-4);
+    }
+
+    .final__note {
+      margin-top: var(--space-5);
     }
   }
 </style>

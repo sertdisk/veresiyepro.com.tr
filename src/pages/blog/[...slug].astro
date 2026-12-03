@@ -57,7 +57,7 @@ const postCrumbs = post
   index && posts ? (
     <BaseLayout
       title="Blog — Veresiye Pro"
-      description="Veresiye yönetimi, tahsilat stratejileri ve küçük işletme ipuçları üzerine yazılar."
+      description="Veresiye yönetimi, tahsilat stratejileri ve KOBİ'ler için ipuçları üzerine yazılar."
       structuredData={{
         breadcrumbs: blogIndexCrumbs.map(({ label, href }) => ({ name: label, url: href })),
       }}
@@ -65,7 +65,7 @@ const postCrumbs = post
       <PageHero
         eyebrow="Blog"
         title="Veresiye Pro Blog"
-        description="Veresiye takibi, tahsilat stratejileri ve küçük işletme ipuçları üzerine yazılar."
+        description="Veresiye takibi, tahsilat stratejileri ve KOBİ'ler için ipuçları üzerine yazılar."
       />
       <div class="container section">
         <Breadcrumbs items={blogIndexCrumbs} />
@@ -148,7 +148,7 @@ const postCrumbs = post
           </article>
           <aside class="blog-post__aside">
             <Toc headings={rendered.headings} />
-            <p class="blog-post__brand-note">{SITE.keyboardCompatible}</p>
+            <p class="blog-post__brand-note">{SITE.platformSummary}</p>
           </aside>
         </div>
       </div>

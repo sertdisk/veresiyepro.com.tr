@@ -1,71 +1,174 @@
 ---
-
 title: 'KVKK Aydınlatma Metni'
-description: 'Veresiye Pro kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki işlenmesine ilişkin aydınlatma metni.'
-updated: 2026-08-01
+description: '6698 sayılı KVKK kapsamında veresiyepro.com.tr ziyaretlerinde işlenen kişisel veriler, işleme amaçları, aktarım, saklama ve ilgili kişi hakları.'
+updated: 2026-12-01
 order: 1
 draft: false
+reviewed: true
 ---
-<!-- YAYINA ALMADAN ÖNCE: [ŞİRKET ÜNVANI], [TEBLİGAT ADRESİ], [E-POSTA], [VERGİ DAİRESİ / VERGİ NO], [TELEFON] alanlarını gerçek şirket bilgilerine göre doldurun ve bir hukuk danışmanı ile metni kontrol edin. -->
+## 1. Veri Sorumlusunun Kimliği
 
-## 1. Aydınlatma Metninin Amacı
+6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, bu aydınlatma metninde açıklanan kişisel veri işleme faaliyetleri bakımından veri sorumlusu:
 
-Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Veresiye Pro ürün ve hizmetlerinin sunulması sırasında **[ŞİRKET ÜNVANI]** ("Veresiye Pro" veya "Şirket") tarafından işletilen web sitesini ziyaret eden ve Veresiye Pro uygulamasını kullanan kişilerin kişisel verilerinin işlenmesine ilişkin bilgileri içerir.
+- **Ticari unvan:** Huma Bilişim - Dursun Sarıahmet
+- **Marka:** Veresiye Pro
+- **İnternet sitesi:** https://veresiyepro.com.tr
+- **E-posta:** destek@veresiyepro.com.tr
+- **Adres:** Kurtşeyh Mah. Demirciler Cad. No: 9, Devrekani / Kastamonu
 
-## 2. Veri Sorumlusu
+Veresiye Pro, internet sitesinin ziyaret edilmesi sırasında elde edilen kişisel verileri aşağıda açıklanan kapsam ve amaçlar doğrultusunda işlemektedir.
 
-Veri sorumlusu olarak aşağıdaki bilgiler geçerlidir:
+## 2. İşlenen Kişisel Veriler
 
-- Ünvan: **[ŞİRKET ÜNVANI]**
-- Tebligat adresi: **[TEBLİGAT ADRESİ]**
-- E-posta: **[E-POSTA]**
-- Vergi dairesi / vergi numarası: **[VERGİ DAİRESİ / VERGİ NO]**
-- Telefon: **[TELEFON]**
+İnternet sitemizin ziyaret edilmesi sırasında, kullanıcı tarafından doğrudan herhangi bir bilgi girilmesine gerek olmaksızın, kullanılan teknik altyapı ve hizmetlere bağlı olarak aşağıdaki kişisel veri kategorileri işlenebilir:
 
-## 3. İşlenen Kişisel Veriler
+**İşlem Güvenliği Bilgileri**
 
-Web sitesi ve uygulama kullanımında işlenebilecek kişisel veri kategorileri:
+- IP adresi,
+- Sunucu erişim kayıtları,
+- Bağlantı ve istek bilgileri,
+- Güvenlik olaylarına ilişkin kayıtlar.
 
-- **Kimlik ve iletişim verileri:** Ad, soyad, e-posta, telefon numarası (lisans ve destek süreçlerinde).
-- **Satış ve sözleşme verileri:** Fatura, sipariş ve lisans kayıtları.
-- **Kullanım verisi:** Uygulama içi tercih ve teknik günlük kayıtları.
-- **Çerez verileri:** Web sitesinde oturum ve istatistik amaçlı tanımlama bilgileri.
+**İşlem ve Trafik Bilgileri**
 
-Veresiye Pro, **offline-first** masaüstü uygulaması olarak kullanıcı verilerini öncelikli olarak kendi bilgisayarında şifreli yerel veritabanında tutar; verileriniz uygulama dışına yalnızca kabul ettiğiniz yedekleme ve lisans doğrulama süreçlerinde gönderilir.
+- Ziyaret edilen sayfalar,
+- Ziyaret tarihi ve saati,
+- Sayfa görüntüleme ve gezinme bilgileri,
+- Yönlendiren internet sitesi bilgileri.
 
-## 4. İşleme Amaçları ve Hukuki Sebepler
+**Cihaz ve Tarayıcı Bilgileri**
 
-- Lisans satışı ve uygulama fonksiyonlarının yerine getirilmesi — sözleşmenin kurulması ve ifası (KVKK m.5/2-c).
-- Destek, güncelleme ve yıllık yenileme bildirimleri — meşru menfaat ve sözleşme.
-- Web sitesi güvenliği ve istatistik — meşru menfaat.
-- Çerezler — rızanız veya zorunlu çerezler için meşru menfaat.
+- Tarayıcı türü ve sürümü,
+- İşletim sistemi bilgileri,
+- Cihaz ve bağlantı özellikleri,
+- Teknik tanımlayıcılar.
 
-## 5. Aktarım
+**Çerez ve Kullanım Bilgileri**
 
-Kişisel veriler; yedekleme altyapısı ve barındırma hizmeti sağlayıcıları gibi işleyenlere, yasal yükümlülükler çerçevesinde ve gerekli teknik/idari tedbirler alınmış olarak aktarılabilir. Yurt dışına aktarım gerçekleşebileceği durumlarda KVKK m.9 şartları uygulanır.
+- Çerez tercihleri,
+- Çerezler aracılığıyla elde edilen teknik bilgiler,
+- Kullanılması durumunda ziyaretçi ve performans analizlerine ilişkin istatistiksel veriler.
 
-## 6. Saklama Süreleri
+İşlenen veri kategorileri, internet sitesinde kullanılan teknik hizmetlere ve aktif özelliklere göre değişebilir.
 
-Veriler; amaç için gerekli süre boyunca veya yasal saklama zorunluluklarına göre saklanır. Süre sonunda veriler silinir, yok edilir veya anonim hale getirilir.
+İnternet sitemizde şu an itibarıyla kullanıcı hesabı oluşturma, üyelik, abonelik veya ödeme işlemleri gerçekleştirilmemektedir. Bu işlemlere ilişkin kişisel veriler bu aydınlatma metninin kapsamında değildir.
 
-## 7. Kayıtlı Kişi Hakları
+## 3. Kişisel Verilerin İşlenme Amaçları
 
-KVKK m.11 uyarınca aşağıdaki haklara sahipsiniz:
+Elde edilen kişisel veriler aşağıdaki amaçlarla işlenebilir:
 
-- Kişisel verilerinizin işlenip işlenmediğini öğrenme,
-- İşlenmişse buna ilişkin bilgi talep etme,
-- İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,
-- Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,
-- Eksik veya yanlış işlenmiş olması halinde düzeltilmesini isteme,
-- Silinmesini veya yok edilmesini isteme,
-- Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,
-- Otomatik sistemlerle analiz edilmesi sonucu aleyhinize çıkan sonuca itiraz etme,
-- Kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme.
+- İnternet sitesinin çalışmasını ve sürekliliğini sağlamak,
+- İnternet sitesi ve sunucu güvenliğini sağlamak,
+- Yetkisiz erişimleri, kötüye kullanımı ve zararlı trafik girişimlerini önlemek,
+- Teknik sorunları tespit etmek ve gidermek,
+- İnternet sitesinin performansını ölçmek ve iyileştirmek,
+- Ziyaretçi trafiğini ve kullanım istatistiklerini değerlendirmek,
+- İçeriklerin ve kullanıcı deneyiminin geliştirilmesini sağlamak,
+- Bilgi güvenliği süreçlerini yürütmek,
+- Hukuki yükümlülükleri yerine getirmek,
+- Olası hukuki uyuşmazlıklarda hakların tesisi, kullanılması veya korunmasını sağlamak.
 
-Başvurularınızı **[E-POSTA]** adresi üzerinden veya **[TEBLİGAT ADRESİ]**'ne yazılı olarak yapabilirsiniz. Talepler en geç 30 gün içinde yanıtlanır.
+İstatistik ve analiz faaliyetlerinde, uygun olduğu durumlarda anonimleştirilmiş veya toplulaştırılmış verilerden yararlanılabilir.
 
-## 8. Güvenlik Tedbirleri
+## 4. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebepleri
 
-- Uygulamada veriler şifreli yerel veritabanında tutulur (AES-256).
-- Bulut yedeği uçtan uca şifrelenir; sunucuda düz metin veri tutulmaz.
-- Web sitede HTTPS üzerinden iletim yapılır; erişim izinleri rol bazlı olarak sınırlanır.
+Kişisel verileriniz, internet sitesini ziyaret etmeniz sırasında kullanılan sunucu altyapısı, internet güvenliği ve içerik dağıtım hizmetleri, tarayıcı teknolojileri, çerezler ve benzeri otomatik yöntemlerle elektronik ortamda elde edilebilir.
+
+Kişisel verileriniz, işlenme amacına göre KVKK'nın 5. maddesinde belirtilen aşağıdaki hukuki sebeplere dayanılarak işlenir:
+
+**a) Kanunlarda açıkça öngörülmesi (KVKK Madde 5/2-a)**
+
+İlgili mevzuat kapsamında belirli bilgilerin işlenmesinin zorunlu olduğu durumlarda.
+
+**b) Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması (KVKK Madde 5/2-ç)**
+
+Mevzuattan kaynaklanan yükümlülüklerin yerine getirilmesi amacıyla gerekli olduğu durumlarda.
+
+**c) Bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması (KVKK Madde 5/2-e)**
+
+Olası hukuki uyuşmazlıkların yönetilmesi ve hakların korunması için gerekli olduğu durumlarda.
+
+**ç) İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için veri işlemenin zorunlu olması (KVKK Madde 5/2-f)**
+
+İnternet sitesinin güvenliğinin sağlanması, teknik sorunların giderilmesi, performansın değerlendirilmesi ve hizmet kalitesinin geliştirilmesi gibi faaliyetlerde, ilgili kişinin temel hak ve özgürlükleri gözetilerek gerekli olduğu durumlarda.
+
+Açık rıza gerektiren veri işleme faaliyetleri ise ilgili kişinin gerekli bilgilendirme sonrasında vereceği açık rıza doğrultusunda gerçekleştirilir. Açık rızaya dayalı işlemler, diğer hukuki sebeplere dayanan işlemlerden ayrı değerlendirilir.
+
+## 5. Kişisel Verilerin Aktarılması
+
+Kişisel verileriniz, yukarıda belirtilen işleme amaçlarının gerçekleştirilmesi için gerekli olduğu ölçüde ve mevzuata uygun şekilde aşağıdaki alıcı gruplarına aktarılabilir:
+
+**Teknik Altyapı ve Güvenlik Hizmeti Sağlayıcıları**
+
+İnternet sitesinin barındırılması, içerik dağıtımı, trafik yönetimi, bağlantı güvenliği ve zararlı erişimlerin önlenmesi amacıyla hizmet alınan altyapı ve güvenlik sağlayıcılarına aktarım yapılabilir.
+
+**Performans ve Analiz Hizmeti Sağlayıcıları**
+
+İnternet sitesi trafiğinin ölçülmesi, ziyaretçi davranışlarının değerlendirilmesi ve performans analizlerinin gerçekleştirilmesi amacıyla kullanılan üçüncü taraf hizmet sağlayıcılarına, ilgili hizmetin gerektirdiği ölçüde veri aktarılabilir.
+
+**Yetkili Kamu Kurum ve Kuruluşları**
+
+Mevzuattan kaynaklanan yükümlülüklerin yerine getirilmesi veya hukuken yetkili kurum ve kuruluşların usulüne uygun taleplerinin karşılanması amacıyla gerekli veriler aktarılabilir.
+
+Üçüncü taraf hizmet sağlayıcılarla gerçekleştirilen veri paylaşımı, hizmetin gerektirdiği kapsamla sınırlı tutulur. Uygun olduğu durumlarda anonimleştirilmiş veya toplulaştırılmış veriler tercih edilir.
+
+## 6. Kişisel Verilerin Yurt Dışına Aktarılması
+
+İnternet sitemizin teknik altyapısında yurt dışında faaliyet gösteren hizmet sağlayıcılardan veya yurt dışında bulunan sistemlerden yararlanılabilir.
+
+Bu kapsamda, internet sitesi güvenliği, içerik dağıtımı, barındırma ve benzeri teknik hizmetlerin sunulması sırasında kişisel verilerin yurt dışına aktarılması veya yurt dışındaki sistemler üzerinden erişilebilir olması söz konusu olabilir.
+
+Yurt dışına kişisel veri aktarımı, KVKK'nın 9. maddesinde düzenlenen şartlara ve öngörülen uygun güvencelere uygun olarak gerçekleştirilir.
+
+Aktarım faaliyetlerinde ilgili hizmet sağlayıcının konumu, hizmetin niteliği ve kullanılan teknik altyapı dikkate alınır.
+
+## 7. Kişisel Verilerin Saklanması ve Güvenliği
+
+Kişisel verileriniz, işlenme amaçlarının gerektirdiği süre boyunca ve ilgili mevzuatta belirtilen saklama süreleri dikkate alınarak muhafaza edilir.
+
+Teknik erişim kayıtları, güvenlik günlükleri ve benzeri bilgiler için saklama süreleri kullanılan altyapıya, hizmetin niteliğine ve ilgili güvenlik ihtiyaçlarına göre belirlenir.
+
+Kişisel verilerin yetkisiz erişime, hukuka aykırı işlenmeye, kaybolmaya veya değiştirilmesine karşı korunması amacıyla uygun teknik ve idari güvenlik tedbirleri uygulanır.
+
+İşleme amacı ortadan kalkan ve saklanmasını gerektiren başka bir hukuki sebep bulunmayan kişisel veriler, ilgili mevzuata uygun şekilde silinir, yok edilir veya anonim hale getirilir.
+
+## 8. İlgili Kişinin Hakları
+
+KVKK'nın 11. maddesi kapsamında kişisel verileri işlenen ilgili kişiler aşağıdaki haklara sahiptir:
+
+1. Kişisel verilerinin işlenip işlenmediğini öğrenme,
+2. Kişisel verileri işlenmişse buna ilişkin bilgi talep etme,
+3. Kişisel verilerin işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,
+4. Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme,
+5. Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,
+6. KVKK'nın 7. maddesinde öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme,
+7. Düzeltme, silme veya yok etme işlemlerinin kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,
+8. İşlenen verilerin münhasıran otomatik sistemler aracılığıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme,
+9. Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme.
+
+## 9. Başvuru Yöntemi
+
+KVKK'nın 11. maddesi kapsamında sahip olduğunuz hakları kullanmak için veri sorumlusuna başvurabilirsiniz.
+
+Başvurularınızı, KVKK'nın 13. maddesi ve ilgili mevzuatta belirtilen usul ve esaslara uygun olarak aşağıdaki iletişim kanalları üzerinden iletebilirsiniz:
+
+- **E-posta:** destek@veresiyepro.com.tr
+- **Posta adresi:** Kurtşeyh Mah. Demirciler Cad. No: 9, Devrekani / Kastamonu
+
+Başvurunuzda talebinizin açıkça belirtilmesi ve kimliğinizi doğrulamaya yönelik gerekli bilgilerin sunulması gerekir.
+
+Başvurularınız, mevzuatta belirtilen süre ve usuller çerçevesinde değerlendirilerek sonuçlandırılır.
+
+## 10. Aydınlatma Metnindeki Değişiklikler
+
+İnternet sitemizin teknik altyapısında, kullanılan hizmetlerde veya kişisel veri işleme faaliyetlerinde meydana gelen değişiklikler doğrultusunda bu Aydınlatma Metni güncellenebilir.
+
+Kişisel veri işleme amaçlarında veya faaliyetlerinde değişiklik olması durumunda, ilgili değişikliklere uygun bilgilendirme yapılır.
+
+Güncel Aydınlatma Metni, veresiyepro.com.tr adresinde yayınlanır.
+
+---
+
+**Veresiye Pro**
+
+Bu Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi kapsamında hazırlanmıştır.

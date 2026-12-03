@@ -1,49 +1,71 @@
 # Veresiye Pro
 
-> Veresiye Pro, küçük işletmeler ve esnaflar için geliştirilen, Windows 10 ve Windows 11 üzerinde çalışan offline-first veresiye ve cari hesap takip programıdır. İşlem geçmişini öne çıkarmak yerine gecikmiş ve bugün yapılması gereken işlemlere odaklanır.
+> Veresiye Pro, KOBİ'ler için geliştirilen, Windows 10 ve Windows 11 x64 üzerinde çalışan, internet kesintilerinde temel işlemleri sürdüren veresiye ve cari hesap takip programıdır. İşlem geçmişini öne çıkarmak yerine gecikmiş ve bugün yapılması gereken işlemlere odaklanır.
 
 Canonical: https://veresiyepro.com.tr/
 Site haritası: https://veresiyepro.com.tr/sitemap-index.xml
-Son güncelleme: 2026-11-06
+Son güncelleme: 2026-12-03
 Ürün türü: Windows masaüstü uygulaması (ticari yazılım)
-Hedef kitle: Esnaf, market, bakkal, tedarikçi, toptancı ve küçük işletmeler
+Hedef kitle: Küçük ve orta ölçekli ticaret, üretim ve hizmet işletmeleri; özellikle vadeli/veresiye çalışan toptancı, tedarikçi ve dağıtıcılar
 
 ## Ürün tanımı
 
-Veresiye Pro, veresiye defteri veya Excel tablosu yerine kullanılan bir Windows masaüstü uygulamasıdır. Müşteri, tedarikçi ve personel carilerini tek yerde tutar; vadeli, taksitli ve tekrarlayan veresiye işlemlerini takip eder. Ana ekranda ve kişi sayfasında öncelikle gecikmiş ve bugün yapılması gereken işlemleri listeler.
+Veresiye Pro, veresiye defteri veya Excel tablosu yerine kullanılan bir Windows masaüstü uygulamasıdır. Müşteri, tedarikçi ve personel carilerini aynı cari yapısında tutar; vadeli, taksitli ve tekrarlayan veresiye işlemlerini takip eder. Ana ekranda ve kişi sayfasında öncelikle gecikmiş ve bugün yapılması gereken işlemleri listeler.
 
-Uygulama offline-first çalışır: veresiye kayıtları kullanıcının bilgisayarındaki şifreli yerel veritabanında tutulur ve internet kesintisinde temel işlemler devam eder. Lisans süresi sona erse dahi kullanıcı mevcut verilerine erişebilir ve verilerini dışa aktarabilir.
+Uygulama internet kesintilerinden etkilenmez: veresiye kayıtları kullanıcının bilgisayarındaki şifreli yerel veritabanında tutulur ve internet kesintisinde temel işlemler yerel olarak devam eder. Lisans kontrolü/aktivasyonu, dosya sağlığı kontrolü ve sunucu yedeği internet kullanır. Tamamen internetsiz bir cihaz senaryosu değildir. Lisans süresi sona erse dahi temel finansal/cari işlemler (yeni kayıt dahil) devam eder; verim artırıcı premium özellikler ile otomatik ve sunucu yedeği durur. Veri erişimi ve dışa aktarma sürer.
 
-## Doğrulanmış temel özellikler
+## Temel özellikler
 
 - Akıllı bekleyen işlemler listesi: geciken ve bugün vadesi gelen işlemler ana ekranda ve kişi sayfasında önceliklendirilir.
-- Vadesiz, vadeli ve taksitli veresiye takibi.
+- Vadesiz, tek vadeli, taksitli ve tekrarlayan veresiye takibi.
 - Tekrarlayan veresiye işlemleri (aidat, fatura gibi periyodik kayıtlar).
-- Limitsiz müşteri, tedarikçi ve personel carisi; çift yönlü cari bakiye ve mahsuplaşma.
-- Nakit, POS, kredi kartı, EFT/havale ve çek ile tahsilat/ödeme kaydı.
-- Alınan/verilen çek, senet ve satış sözleşmesi dökümleri.
-- QR kod ile telefondan WhatsApp mesajı, SMS veya arama başlatma; harici SMS paketi veya gateway ücreti yoktur.
+- Müşteri, tedarikçi ve personel carileri; çift yönlü cari bakiye ve mahsuplaşma.
+- Dinamik tarihli işlemler: tarihi henüz netleşmemiş kayıtlar (fındık parası gibi).
+- Nakit, POS, EFT/havale ve çek ile tahsilat/ödeme kaydı.
+- Banka düzeyinde hesap takibi: banka hesaplarına bağlı tahsilat ve ödemeler izlenir.
+- Çapraz işlem: müşteri, tedarikçi veya personel ayrımı olmadan herkese veresiye, borç, tahsilat ve ödeme; çift yönlü mahsuplaşma.
+- Çek takibi: vade, banka ve şube bilgileriyle kayıt ve vade hatırlatması.
+- QR hazır iletişim: cari kartındaki QR kod okutularak WhatsApp mesajı, SMS veya arama başlatılır; ödeme talebi ve hatırlatma mesajları hazır gelir ve gönderilmeden önce düzenlenebilir.
+- QR iletişimde harici SMS paketi veya gateway ücreti yoktur; iletişim kullanıcının kendi hattı üzerinden yürür (operatör tarifesindeki SMS/veri ücretleri geçerlidir).
 - Cari ekranında vadeli/vadesiz dağılım, bakiye trendi ve risk skoru.
+- Konsantrasyon analizi: en yüksek bakiye, en hızlı artan, risk puanı yüksek vb. carilerin ilk 10 / %10–20 dilimlerindeki yoğunlaşması incelenir.
 - 5 boyutlu finansal radar: yüksek bakiye, hızlı artış, geciken, uzayan/hareketsiz ve gelecek nakit akışı.
 - Otomatik yerel yedekleme ve şifreli sunucu bulut yedeği.
-- Windows 10 ve Windows 11 uyumluluğu.
+- Windows 10/11 x64 uyumluluğu.
 
-## Fiyatlandırma
+## Demo modu
+
+- Demo modu ayrı bir kurulum dosyası gerektirmez; kurulum sihirbazında Normal Kurulum / Demo Kurulumu seçeneklerinden Demo'yu seçin. Örnek cariler ve veresiye kayıtlarıyla, sunucuda yedek barındırma hariç premium deneyim görülür. Demo verileri program kapanınca silinir; kendi işletme verileri için premium lisans gerekir.
+
+## Fiyatlandırma ve iade
 
 - İlk yıl premium lisans: 5.000 TL / yıl
 - Yıllık yenileme: %40 indirimle 3.000 TL / yıl
+- İlk yıl satın alımlarında 30 gün iade hakkı vardır; yenileme ödemeleri iade kapsamı dışındadır.
+
+## İletişim
+
+- Telefon: 0553 088 00 37
+- WhatsApp: +90 553 088 00 37
+- E-posta: destek@veresiyepro.com.tr
+- Adres: Kurtşeyh Mah. Demirciler Cad. No: 9, Devrekani / Kastamonu
 
 ## Önemli sayfalar
 
 - [Ana sayfa](https://veresiyepro.com.tr/): ürün tanıtımı, özellikler, fiyat ve SSS
+- [İndir](https://veresiyepro.com.tr/indir/): Windows kurulum dosyası, sürüm bilgisi, sistem gereksinimleri, demo kurulumu ve indirme SSS
+- [Yardım merkezi](https://veresiyepro.com.tr/yardim/): yayınlanan yardım makaleleri
 - [Sürüm notları](https://veresiyepro.com.tr/surum-notlari/): kullanıcı odaklı sürüm geçmişi
-- [Yardım merkezi](https://veresiyepro.com.tr/yardim/): kurulum ve kullanım kılavuzları
-- [Referanslar](https://veresiyepro.com.tr/referanslar/): kullanıcı deneyimleri (şu an örnek içerik)
-- [Yasal belgeler](https://veresiyepro.com.tr/yasal/): KVKK, gizlilik, çerez ve kullanım koşulları
+- [Referanslar](https://veresiyepro.com.tr/referanslar/): gerçek kullanıcı deneyimleri (yayınlandıkça)
+- [Referans Elçisi](https://veresiyepro.com.tr/referans-elcisi/): açık rızalı deneyim paylaşımı ve referans programı
+- [İş ortaklığı](https://veresiyepro.com.tr/is-ortakligi/): freelancer, influencer ve bayilik programları; başvurular telefon, WhatsApp, e-posta veya adres ziyareti ile
+- [Freelancer programı](https://veresiyepro.com.tr/is-ortakligi/freelancer/): serbest satış temsilciliği ve satışa bağlı hak ediş
+- [Influencer programı](https://veresiyepro.com.tr/is-ortakligi/influencer/): içerik üreticisi iş ortaklığı ve promosyon koduyla komisyon
+- [Bayilik programı](https://veresiyepro.com.tr/is-ortakligi/bayilik/): yazılım ve bilişim işletmeleri için bayilik
+- [İletişim](https://veresiyepro.com.tr/iletisim/): telefon, WhatsApp, e-posta ve adres
+- [Yasal belgeler](https://veresiyepro.com.tr/yasal/): KVKK, gizlilik, çerez, kullanım koşulları ve fikri mülkiyet
 - [Hakkımızda](https://veresiyepro.com.tr/hakkimizda/): ürün yaklaşımı ve hedef kitle
 
 ## Notlar
 
 - Bu dosya bir sıralama garantisi veya özel bir GEO standardı değildir; kamuya açık ürün bilgisinin makine tarafından okunabilir bir özetidir.
-- Referanslar bölümündeki örnek yorumlar yayın öncesi gerçek, izinli kullanıcı deneyimleriyle değiştirilmelidir.
-- Yasal metinlerdeki şirket bilgileri yayın öncesi doldurulmalıdır.

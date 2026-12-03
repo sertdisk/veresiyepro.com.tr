@@ -1,0 +1,124 @@
+<figure class="shot-fig">
+  <div class="shot-fig__deck">
+    <div class="shot-fig__back" aria-hidden="true">
+      <img
+        src="/images/screenshots/bekleyen-islemler.webp"
+        srcset="/images/screenshots/bekleyen-islemler-480.webp 480w, /images/screenshots/bekleyen-islemler-768.webp 768w, /images/screenshots/bekleyen-islemler.webp 1145w"
+        sizes="(max-width: 560px) 100vw, 90vw"
+        width="1145"
+        height="643"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="shot-fig__front">
+      <img
+        src="/images/screenshots/cari-bekleyen-islemler.webp"
+        srcset="/images/screenshots/cari-bekleyen-islemler-480.webp 480w, /images/screenshots/cari-bekleyen-islemler-768.webp 768w, /images/screenshots/cari-bekleyen-islemler.webp 1102w"
+        sizes="(max-width: 720px) 95vw, 70vw"
+        width="1102"
+        height="862"
+        alt="Veresiye Pro müşteri kartı: gecikenler ve gelecek vadeler, taksit ve tekrarlayan işlemler."
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+  <figcaption class="shot-fig__caption">
+    Gerçek uygulama ekranları — demo verileriyle. Solda ana ekrandaki bekleyen işlemler, sağda müşteri kartı.
+  </figcaption>
+</figure>
+
+<style>
+  .shot-fig {
+    margin: 0;
+  }
+
+  /*
+   * Ana ekranın bekleyen işlem listesi arkada tam genişlikte; müşteri kartı
+   * sağa yaslı ve daha dar. Böylece solda farklı carilerin adları görünür
+   * kalır, iki ekranın farklı müşterilere ait olduğu anlaşılır.
+   */
+  .shot-fig__deck {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .shot-fig__back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 22px 46px -34px rgb(3 12 30 / 0.55);
+  }
+
+  .shot-fig__back img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    opacity: 0.94;
+    filter: saturate(0.92);
+  }
+
+  .shot-fig__back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgb(7 20 49 / 0.06), rgb(7 20 49 / 0.22));
+    pointer-events: none;
+  }
+
+  .shot-fig__front {
+    position: relative;
+    z-index: 1;
+    width: 70%;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: -18px 30px 70px -28px rgb(3 12 30 / 0.85);
+  }
+
+  .shot-fig__front img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shot-fig__caption {
+    margin-top: 0.75rem;
+    font-size: var(--text-xs);
+    color: rgb(214 224 240 / 0.62);
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .shot-fig__front {
+      width: 74%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .shot-fig__front {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .shot-fig__back {
+      border-radius: 10px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .shot-fig__back {
+      display: none;
+    }
+  }
+</style>

@@ -2,16 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
-import { PRICING } from '../../data/site';
 
 const crumbs = [
   { label: 'Ana Sayfa', href: '/' },
   { label: 'Hakkımızda' },
 ];
 
-const title = 'Hakkımızda';
+const title = 'Hakkımızda — Veresiye Pro';
 const description =
-  'Veresiye Pro nedir, kimler için geliştirildi ve hangi yaklaşımla çalışır? Ürünün amacı, hedef kitlesi ve veri sahipliği yaklaşımı.';
+  'Veresiye Pro nedir, kimler için geliştirildi ve kim tarafından sunulur? Ürünün amacı, hedef kitlesi, temel kavramlar ve geliştirici bilgisi.';
 ---
 
 <BaseLayout
@@ -38,10 +37,10 @@ const description =
       <section aria-labelledby="about-nedir">
         <h2 id="about-nedir">Veresiye Pro nedir?</h2>
         <p>
-          Veresiye Pro, küçük işletmelerin ve esnafların veresiye, cari hesap ve tahsilat
-          süreçlerini tek bir Windows masaüstü uygulamasında toplayan bir yazılımdır. Müşteri,
-          tedarikçi ve personel carilerini tek yerde tutar; vadesiz, vadeli, taksitli ve
-          tekrarlayan veresiye işlemlerini takip eder.
+          Veresiye Pro, küçük ve orta ölçekli işletmelerin (KOBİ) veresiye, cari hesap ve tahsilat
+          süreçlerini yöneten bir Windows masaüstü uygulamasıdır. Müşteri, tedarikçi ve personel
+          carilerini aynı cari yapısında tutar; vadesiz, vadeli, taksitli ve tekrarlayan veresiye
+          işlemlerini takip eder.
         </p>
         <p>
           Uygulamanın ayırt edici yaklaşımı, işlem geçmişini öne çıkarmak yerine
@@ -53,13 +52,13 @@ const description =
       <section aria-labelledby="about-kimler">
         <h2 id="about-kimler">Kimler için geliştirildi?</h2>
         <p>
-          Ürün; bakkal, market, tedarikçi, toptancı, fırın, oto yedek parçacısı, zirai ürün
-          satıcısı ve benzeri küçük işletmeler için tasarlandı. Günlük işini deftere veya Excel
-          tablosuna yazan, tahsilatı takip etmekte zorlanan ve bilgisayarında çalışan sade bir
-          program arayan kullanıcıları hedefler.
+          Ürün; toptan ticaret, tedarik, üretim ve dağıtım yapan, vadeli/veresiye çalışan
+          işletmeler için tasarlandı. Günlük işini deftere veya Excel tablosuna yazan,
+          tahsilatı takip etmekte zorlanan ve bilgisayarında çalışan sade bir program arayan
+          bu ölçekteki işletmeleri hedefler.
         </p>
         <p>
-          Program Windows 10 ve Windows 11 üzerinde çalışan bir masaüstü uygulamasıdır; tarayıcı
+          Program Windows 10 ve Windows 11 x64 üzerinde çalışan bir masaüstü uygulamasıdır; tarayıcı
           veya sunucu kurulumu gerektirmez.
         </p>
       </section>
@@ -86,8 +85,9 @@ const description =
             yapılması gereken işlemi gösterir.
           </li>
           <li>
-            <strong>Offline-first:</strong> Kayıtlar bilgisayardaki şifreli yerel veritabanında
-            tutulur; internet kesintisi temel işlemleri durdurmaz.
+            <strong>Kesintilere dayanıklı:</strong> Kayıtlar bilgisayardaki şifreli yerel veritabanında
+            tutulur; internet kesintisi temel işlemleri durdurmaz. Lisans doğrulaması, dosya sağlığı
+            kontrolü ve sunucu yedeği internet gerektirir.
           </li>
           <li>
             <strong>Veri sahipliği sizde:</strong> Verileriniz cihazınızda kalır, dilediğiniz an
@@ -104,19 +104,61 @@ const description =
         </ul>
       </section>
 
+      <section aria-labelledby="about-kavramlar">
+        <h2 id="about-kavramlar">Temel kavramlar</h2>
+        <p>
+          Aşağıdaki terimler, programda ve bu sitede aynı anlamda kullanılır.
+        </p>
+        <dl class="about__terms">
+          <dt>Veresiye</dt>
+          <dd>Ödemesi sonraya bırakılan alışveriş; satıcının müşteriden alacaklı olduğu kayıt.</dd>
+          <dt>Cari</dt>
+          <dd>Bir müşteri, tedarikçi veya personelle yapılan tüm alacak-borç hareketlerinin toplandığı hesap.</dd>
+          <dt>Vade</dt>
+          <dd>Bir borcun ödenmesi için belirlenen tarih. Vadesiz kayıtta tarih belirtilmez.</dd>
+          <dt>Tahsilat</dt>
+          <dd>Müşteriden alacağın tahsil edilmesi; ödeme ise kendi borcunuzu ödemenizdir.</dd>
+          <dt>Bekleyen işlem</dt>
+          <dd>Gecikmiş veya bugün vadesi gelen, dolayısıyla bugün ilgilenilmesi gereken kayıt.</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="about-sahip">
+        <h2 id="about-sahip">Ürünün sahibi ve geliştiricisi</h2>
+        <p>
+          Veresiye Pro, <strong>Huma Bilişim – Dursun Sarıahmet</strong> tarafından geliştirilir ve
+          sunulur. Ürünün geliştirilmesi, güncellenmesi ve teknik desteği bu işletme tarafından
+          yürütülür.
+        </p>
+        <dl class="about__identity">
+          <dt>Ticari unvan</dt>
+          <dd>Huma Bilişim – Dursun Sarıahmet</dd>
+          <dt>Adres</dt>
+          <dd>Kurtşeyh Mah. Demirciler Cad. No: 9, Devrekani / Kastamonu</dd>
+          <dt>E-posta</dt>
+          <dd><a href="mailto:destek@veresiyepro.com.tr">destek@veresiyepro.com.tr</a></dd>
+          <dt>Telefon</dt>
+          <dd><a href="tel:+905530880037">0553 088 00 37</a></dd>
+        </dl>
+        <p>
+          Kişisel verilerin işlenmesine ilişkin ayrıntılar
+          <a href="/yasal/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>'nde yer alır.
+        </p>
+      </section>
+
       <section aria-labelledby="about-lisans">
         <h2 id="about-lisans">Platform ve lisans</h2>
         <p>
-          Veresiye Pro tek bir premium lisansla sunulur: ilk yıl {PRICING.firstYear}, yenilemeler
-          %{PRICING.discountPercent} indirimle yıllık {PRICING.renewal}. Lisans, Windows 10 ve
-          Windows 11 masaüstü uygulamasını kapsar.
+          Veresiye Pro tek bir premium lisansla sunulur. Lisans, Windows 10 ve Windows 11 x64
+          masaüstü uygulamasını kapsar. Güncel fiyatlar ve yenileme koşulları fiyatlandırma
+          bölümünde yer alır.
         </p>
         <p class="about__links">
           <a href="/#ozellikler">Özellikleri inceleyin</a>
           <span aria-hidden="true">·</span>
           <a href="/#premium">Fiyatlandırmayı görün</a>
           <span aria-hidden="true">·</span>
-          <a href="/yardim/">Yardım merkezine gidin</a>
+          <a href="/iletisim/">İletişim sayfasına gidin</a>
           <span aria-hidden="true">·</span>
           <a href="/surum-notlari/">Sürüm notlarını okuyun</a>
         </p>
@@ -125,10 +167,9 @@ const description =
       <section aria-labelledby="about-iletisim">
         <h2 id="about-iletisim">İletişim ve şeffaflık</h2>
         <p>
-          Ürünle ilgili sorularınız için <a href="/yardim/">yardım merkezindeki</a> kılavuzlara
-          göz atabilirsiniz. Yasal belgeler, veri işleme ve kullanım koşulları
+          Ürünle ilgili sorularınız için bizimle iletişime geçebilirsiniz. Yasal belgeler, veri işleme ve kullanım koşulları
           <a href="/yasal/">yasal belgeler</a> sayfasında yayınlanır. Sayfadaki referanslar
-          yayın öncesi örnek içeriktir; gerçek kullanıcı deneyimleriyle değiştirilecektir.
+          yalnızca gerçek kullanıcıların açık rızasıyla yayınlanır.
         </p>
       </section>
     </article>
@@ -177,5 +218,28 @@ const description =
     gap: 0.5rem;
     align-items: center;
     font-weight: 600;
+  }
+
+  .about__terms,
+  .about__identity {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.65;
+  }
+
+  .about__terms dt,
+  .about__identity dt {
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+
+  .about__terms dd,
+  .about__identity dd {
+    margin: 0 0 0.35rem;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-border);
   }
 </style>

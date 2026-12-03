@@ -7,6 +7,9 @@ dist/
 # Dependencies
 node_modules/
 
+# Source screenshots (public/ altında yalnızca kullanılan WebP türevleri gider)
+assets/
+
 # Environment files — NEVER commit real values (.env.example is tracked)
 .env
 .env.*

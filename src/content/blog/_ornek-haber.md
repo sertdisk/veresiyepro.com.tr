@@ -1,6 +1,6 @@
 ---
 title: 'Veresiye Takibinde 5 Altın Kural'
-description: 'Geciken tahsilatları azaltmak ve kasa nakit akışını korumak için küçük işletmelere pratik veresiye yönetimi önerileri.'
+description: 'Geciken tahsilatları azaltmak ve kasa nakit akışını korumak için KOBİ’lere pratik veresiye yönetimi önerileri.'
 date: 2026-09-15
 updated: 2026-09-15
 author: 'Veresiye Pro'
@@ -13,7 +13,7 @@ draft: false
 
 Örnek içerik: Bu yazı, blog bölümünün şablonunu test etmek için hazırlanmış bir örnek yazıdır. Blog bölümünü canlıya almak için bu dosyanın adındaki önek alt çizgiyi (`_`) kaldırmanız yeterlidir.
 
-Küçük işletmelerde veresiye, nakit akışının kalbi. Ancak geçmiş kayıt yığınında boğulmadan yönetmek için bütünlüklü birkaç yaklaşım gerekir.
+KOBİ’lerde veresiye, nakit akışının kalbi. Ancak geçmiş kayıt yığınında boğulmadan yönetmek için bütünlüklü birkaç yaklaşım gerekir.
 
 ## 1. Kaydı Aynı Gün Girin
 

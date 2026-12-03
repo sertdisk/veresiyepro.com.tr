@@ -27,6 +27,7 @@ npm run build      # dist/ altına statik çıktı üretir
 npm run preview    # dist/ çıktısını önizler
 npm run check      # astro check — TypeScript/Astro doğrulaması
 npm run audit      # dist/ üzerinde SEO/metadata/JSON-LD/bağlantı denetimi (build sonrası)
+npm run content:check # dist/ ve src/content üzerinde içerik kapısı denetimi (build sonrası)
 ```
 
 ## Proje yapısı
@@ -36,7 +37,6 @@ npm run audit      # dist/ üzerinde SEO/metadata/JSON-LD/bağlantı denetimi (b
 ├── public/                    # Statik varlıklar (favicon, logo, görseller, robots.txt)
 │   └── images/
 │       ├── general/           # Logo ve genel görseller
-│       ├── help/              # Yardım makalesi görselleri
 │       └── testimonials/      # Referans görselleri (henüz boş)
 ├── src/
 │   ├── components/
@@ -46,7 +46,7 @@ npm run audit      # dist/ üzerinde SEO/metadata/JSON-LD/bağlantı denetimi (b
 │   │   └── ui/                # Button, Badge, PageHero, Toc, Prose, vb.
 │   ├── content/               # Markdown içerik koleksiyonları
 │   │   ├── releases/          # Sürüm notları
-│   │   ├── help/              # Yardım makaleleri
+│   │   ├── help/              # Yardım makaleleri (şu an boş)
 │   │   ├── legal/             # Yasal belgeler
 │   │   ├── testimonials/      # Referanslar
 │   │   └── blog/              # Blog yazıları (başlangıçta boş)
@@ -65,7 +65,7 @@ npm run audit      # dist/ üzerinde SEO/metadata/JSON-LD/bağlantı denetimi (b
 
 Tüm içerik `src/content/` altındaki Markdown dosyalarındadır. Dosyaları GitHub arayüzünden de düzenleyebilirsiniz.
 
-**Dosya adı = URL adresi (slug).** Ayrı bir `slug` alanı yoktur; dosya adı kebab-case ve Türkçe karaktersiz olmalıdır. Örnek: `src/content/help/tahsilat-kaydi.md` → `/yardim/tahsilat-kaydi/`. Dosya adını değiştirmek URL'yi değiştirir; yayınlanmış bir dosyayı yeniden adlandırırsanız eski adres için sunucuda 301 yönlendirmesi tanımlayın.
+**Dosya adı = URL adresi (slug).** Ayrı bir `slug` alanı yoktur; dosya adı kebab-case ve Türkçe karaktersiz olmalıdır. Örnek: `src/content/releases/1-5-0.md` → `/surum-notlari/1-5-0/`. Dosya adını değiştirmek URL'yi değiştirir; yayınlanmış bir dosyayı yeniden adlandırırsanız eski adres için sunucuda 301 yönlendirmesi tanımlayın.
 
 Ortak isteğe bağlı SEO alanları (koleksiyona göre değişir): `description` (kısa meta açıklaması, hedef 120–160 karakter), `updated` (gerçek güncelleme tarihi), `image`/`imageAlt`, `canonicalURL`, `noindex`. `noindex: true` sayfada canonical üretilmez; sayfanın sitemap dışında kalması için `astro.config.mjs` içindeki `sitemap.filter` listesine yolun eklenmesi gerekir — `npm run audit`, noindex bir URL'i sitemap'te görürse hata verir.
 
@@ -91,19 +91,18 @@ Sürümler tarihe göre otomatik sıralanır; en yeni sürüm sürüm notları s
 
 ### Yardım makalesi ekleme
 
-`src/content/help/` altına Markdown ekleyin. Kategori şunlardan biri olmalı:
+`src/content/help/` altına Markdown ekleyin. Yardım Merkezi hub’ı açıktır; şu an yayında makale yoktur. Makaleler gerçek ürün davranışıyla doğrulanıp `reviewed: true` yapıldıktan sonra aşama aşama eklenir; örnek/kurgusal içerik yayınlanmaz. Kategori şunlardan biri olmalı:
 
 `baslangic`, `cari-islemleri`, `veresiye-takibi`, `tahsilat-odeme`, `analiz-raporlar`, `yedekleme-guvenlik`
 
 ### Yasal belge ekleme
 
-`src/content/legal/` altına ekleyin. **Yayına almadan önce** `[ŞİRKET ÜNVANI]`, `[TEBLİGAT ADRESİ]`, `[E-POSTA]`, `[VERGİ DAİRESİ / VERGİ NO]`, `[TELEFON]` gibi placeholder'ları gerçek bilgilerle değiştirin; her dosyanın başındaki `<!-- YAYINA ALMADAN ÖNCE ... -->` yorumu bunu hatırlatır.
+`src/content/legal/` altına ekleyin. Yeni belgelerde şirket ünvanı, adres, vergi bilgileri, telefon ve e-posta alanlarını gerçek bilgilerle doldurun. Mevcut 5 yasal metnin künyesi doldurulmuş ve hukuki incelemesi tamamlanmıştır; yeni metinlerde aynı süreç uygulanmalıdır.
 
 ### Görsel ekleme
 
 - Genel görseller: `public/images/general/`
-- Yardım makalesi görselleri: `public/images/help/`
-- Markdown içinde: `![Açıklayıcı alt metin](/images/help/dosya-adi.svg)`
+- Markdown içinde: `![Açıklayıcı alt metin](/images/general/dosya-adi.svg)`
 
 Görseller mutlaka anlamlı `alt` metniyle birlikte kullanılmalıdır.
 
@@ -123,7 +122,7 @@ Görseller mutlaka anlamlı `alt` metniyle birlikte kullanılmalıdır.
 Markdown içinde boyut vermek için HTML kullanın:
 
 ```html
-<img src="/images/help/ornek-ekran.svg" alt="Cari işlemlerine örnek şema" width="720" height="420" loading="lazy">
+<img src="/images/general/ornek-ekran.svg" alt="Ürün ekranı" width="720" height="420" loading="lazy">
 ```
 
 Sürüm notu görseli eklerseniz frontmatter'da `image`, `imageAlt` ile birlikte `imageWidth` ve `imageHeight` alanlarını da verin (varsayılan 1200×675).
@@ -144,14 +143,28 @@ Bir yazı yayında olduğu sürece Blog menüde görünür ve `/blog/` indeksi o
 
 | Konu | Dosya | Not |
 | --- | --- | --- |
-| Destek e-postası | `src/data/site.ts` (`LINKS.contactEmail`) | `destek@veresiyepro.com.tr` geçici placeholder'dır |
-| Yasal şirket bilgileri | `src/content/legal/*.md` | `[ŞİRKET ÜNVANI]`, adres, vergi bilgileri, telefon |
-| Yasal metinlerin hukuki kontrolü | `src/content/legal/*.md` | Yayından önce bir hukuk danışmanına inceletin |
-| Referanslar | `src/content/testimonials/*.md` | **Örnek/fictional** içeriklerdir; gerçek müşteri referanslarıyla değiştirin veya onay alın |
-| Sürüm notları ve yardım içerikleri | `src/content/releases/*.md`, `src/content/help/*.md` | Örnek/şablon içeriklerdir; gerçek sürüm geçmişi ve doğrulanmış ürün akışlarıyla değiştirin |
-| Görseller | `public/images/help/ornek-ekran.svg` | Nötr şemadır, gerçek ekran görüntüsü değildir |
+| Destek e-postası | `src/data/site.ts` (`LINKS.contactEmail`) | `destek@veresiyepro.com.tr` |
+| Telefon / WhatsApp | `src/data/site.ts` (`LINKS.phoneDisplay`, `LINKS.whatsapp`) | `0553 088 00 37` / `+90 553 088 00 37` |
+| Yasal şirket bilgileri | `src/content/legal/*.md` | Dolduruldu: Huma Bilişim - Dursun Sarıahmet, Kurtşeyh Mah. Demirciler Cad. No: 9, Devrekani / Kastamonu, Devrekani Vergi Dairesi — 7470163370, 0553 088 00 37 |
+| Yasal metinlerin hukuki kontrolü | `src/content/legal/*.md` | Tamamlandı (1 Aralık 2026); 5 yasal metin `reviewed: true` |
+| Referanslar | `src/content/testimonials/*.md` | Kurgusal örnekler `draft: true`; yayında gösterilmez. Gerçek ve izinli yorumlar `reviewed: true` + `consent: true` ile yayınlanır |
+| Sürüm notları | `src/content/releases/*.md` | `reviewed: true`; gerçek sürüm geçmişiyle doğrulandı |
+| Yardım Merkezi | `src/content/help/*.md` | Hub açık; şu an 0 makale. Yeni makaleler gerçek içerikle ve `reviewed: true` ile eklenecek |
+| Görseller | `public/images/general/` | Gerçek ekran görüntüleri henüz yok |
 
-> **Örnek içerik uyarısı:** Referanslar sayfasındaki isim, işletme ve yorumlar kurgusaldır ve sayfada bu durum görünür bir notla belirtilir. Sürüm notları ile yardım makaleleri de gerçek ürün davranışını doğrulamak için gözden geçirilmelidir. Kurgusal referanslar nedeniyle sitede `Review` veya `AggregateRating` yapılandırılmış verisi **yayınlanmaz**. Yayına çıkmadan önce gerçek, izinli içerikle değiştirin.
+> **Örnek içerik uyarısı:** Kurgusal referanslar `draft: true` olarak tutulur ve yayında gösterilmez. Sürüm notları gerçek ürün davranışıyla doğrulanmıştır. Yardım makaleleri gerçek ürün davranışıyla doğrulanıp `reviewed: true` yapılmadan yayınlanmaz. Gerçek yorum ve puan verisi olmadığı sürece sitede `Review` veya `AggregateRating` yapılandırılmış verisi **yayınlanmaz**.
+
+## İçerik kapısı
+
+Yayına alınacak içeriğin gerçek ve doğrulanmış olmasını zorunlu kılan `npm run content:check` betiği (`scripts/content-check.mjs`) build sonrası `dist/` ve `src/content/` üzerinde çalışır:
+
+- Yayındaki (`draft: false`) her içerik kaydında `reviewed: true` bulunmalıdır; gerçek ürün davranışı doğrulanmadan yayına alınmamalıdır.
+- Yayındaki her referansta `consent: true` bulunmalıdır (müşterinin açık izni).
+- `dist/` HTML ve `llms.txt` içinde `[ŞİRKET ÜNVANI]` gibi yer tutucular, "örnek içerik"/"kurgusal"/"placeholder"/"TODO" gibi işaretler ve eski destek e-postası aranır; bulunursa betik sıfırdan farklı kodla çıkar.
+- `llms.txt`, `robots.txt` (Sitemap satırı) ve `sitemap-index.xml` varlığı doğrulanır.
+- Gerçek yorum ve puan verisi olmadığı sürece JSON-LD içinde `Review` veya `AggregateRating` bulunamaz.
+
+Yayına hazır olmayan veya örnek içerikler, gözden geçirilip `reviewed: true` yapılana (referanslarda ayrıca `consent: true`) kadar **`draft: true` olarak bırakılmalıdır**. Dağıtım için GitHub Actions Variables bölümünde ayrıca `CONTENT_APPROVED=true` tanımlanmalıdır; bu değişken olmadan deploy işi çalışmaz.
 
 ## SEO, GEO ve Performans
 
@@ -187,12 +200,12 @@ Sunucu tarafındaki HTTPS, WWW/non-WWW yönlendirmesi, gerçek 404 durum kodu, s
 
 GitHub Actions iki aşamalı çalışır:
 
-1. **Build** — her `push` ve `pull_request` üzerinde `npm ci`, `npm run check`, `npm run build` ve `npm run audit` çalışır; `dist/` artifact olarak yüklenir. SEO denetimi başarısızsa artifact yüklenmez.
-2. **Deploy** — yalnızca `main` dalına `push` olduğunda **ve** `DEPLOY_ENABLED` değişkeni `true` ise SFTP ile yayınlanır.
+1. **Build** — her `push` ve `pull_request` üzerinde `npm ci`, `npm run check`, `npm run build`, `npm run audit` ve `npm run content:check` çalışır; `dist/` artifact olarak yüklenir. SEO denetimi veya içerik kapısı başarısızsa artifact yüklenmez.
+2. **Deploy** — yalnızca `main` dalına `push` olduğunda **ve** `DEPLOY_ENABLED` ile `CONTENT_APPROVED` değişkenlerinin ikisi de `true` ise SFTP ile yayınlanır.
 
 Dağıtım varsayılan olarak **kapalıdır** (build-only). Etkinleştirmek için:
 
-- Repository → Settings → Secrets and variables → Actions → Variables bölümünde `DEPLOY_ENABLED=true` tanımlayın.
+- Repository → Settings → Secrets and variables → Actions → Variables bölümünde `DEPLOY_ENABLED=true` ve `CONTENT_APPROVED=true` tanımlayın.
 - Aşağıdaki secret'ları ekleyin.
 
 ### Dağıtım secret'ları

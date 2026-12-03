@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "audit": "node scripts/audit-seo.mjs",
+    "content:check": "node scripts/content-check.mjs",
     "astro": "astro"
   },
   "dependencies": {

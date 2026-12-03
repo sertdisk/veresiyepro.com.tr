@@ -4,7 +4,7 @@ import { absoluteUrl, type StructuredDataInput } from '../../utils/seo';
 
 export type Props = StructuredDataInput;
 
-const { softwareApplication = false, faq, breadcrumbs, article, webPage } = Astro.props;
+const { softwareApplication = false, faq, breadcrumbs, article, webPage, itemList } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE.url);
 const base = site.toString().replace(/\/+$/, '');
@@ -18,10 +18,25 @@ const organization = {
   '@type': 'Organization',
   '@id': orgId,
   name: SITE.name,
+  legalName: 'Huma Bilişim – Dursun Sarıahmet',
   url: `${base}/`,
   logo: absoluteUrl('/images/general/logo.png', site),
   description:
-    'Veresiye Pro, küçük işletmeler ve esnaflar için Windows 10 ve Windows 11 üzerinde çalışan offline-first veresiye ve cari hesap takip yazılımı geliştirir.',
+    'Veresiye Pro, küçük ve orta ölçekli işletmelerin (KOBİ) cari ve veresiye süreçlerine yönelik, Windows 10 ve Windows 11 x64 üzerinde çalışan, internet kesintilerinde temel işlemleri sürdüren bir yazılım geliştirir.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Kurtşeyh Mah. Demirciler Cad. No: 9',
+    addressLocality: 'Devrekani',
+    addressRegion: 'Kastamonu',
+    addressCountry: 'TR',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+90-553-088-00-37',
+    email: 'destek@veresiyepro.com.tr',
+    contactType: 'customer support',
+    availableLanguage: 'Turkish',
+  },
 };
 
 const website = {
@@ -41,25 +56,30 @@ const software = softwareApplication
       '@type': 'SoftwareApplication',
       '@id': `${base}/#software`,
       name: `${SITE.name} Premium — Windows Veresiye Programı`,
-      operatingSystem: 'Windows 10, Windows 11',
+      operatingSystem: 'Windows 10 x64, Windows 11 x64',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Veresiye ve Cari Hesap Yönetimi',
       description:
-        'Küçük işletmeler ve esnaflar için akıllı bekleyen işlemler sistemine sahip offline-first Windows veresiye programı. Vadesiz, vadeli, taksitli veresiye takibi, çift yönlü cari hesap, QR ile WhatsApp/SMS/Arama iletişimi, senet üretimi ve 5 boyutlu finansal radar.',
+        'Küçük ve orta ölçekli işletmelerin günlük veresiye ve cari takibini sadeleştiren, internet kesintilerinde temel işlemleri sürdüren Windows programı. Vadesiz, vadeli, taksitli ve tekrarlayan veresiye takibi, çift yönlü cari hesap, QR ile WhatsApp/SMS/Arama iletişimi ve 5 boyutlu finansal radar.',
       url: `${base}/`,
       downloadUrl: LINKS.download,
       inLanguage: 'tr-TR',
       featureList: [
         'Akıllı bekleyen işlemler: geciken ve bugün vadesi gelen işlemler ana ekranda önceliklendirilir',
-        'Vadesiz, vadeli ve taksitli veresiye takibi',
-        'Tekrarlayan veresiye işlemleri (aidat ve fatura)',
-        'Limitsiz müşteri, tedarikçi ve personel carisi; çift yönlü bakiye ve mahsuplaşma',
-        'Nakit, POS, kredi kartı, EFT/havale ve çek ile tahsilat ve ödeme kaydı',
-        'Alınan/verilen çek, senet ve satış sözleşmesi dökümleri',
+        'Vadesiz, tek vadeli, taksitli ve tekrarlayan veresiye takibi',
+        'Dinamik vade: dönemi belli ancak tarihi netleşmemiş kayıtlar (fındık parası gibi); tarih netleşince girilir',
+        'Müşteri, tedarikçi ve personel carileri; çift yönlü bakiye, çapraz işlem ve mahsuplaşma',
+        'Nakit, POS, EFT/havale ve çek ile tahsilat ve ödeme kaydı',
+        'İşlem türüne ve banka hesabına göre tahsilat ve ödeme takibi',
         'QR kod ile WhatsApp mesajı, SMS veya arama başlatma',
-        '5 boyutlu finansal radar: yüksek bakiye, hızlı artış, geciken, hareketsiz ve gelecek nakit akışı',
-        'Otomatik yerel yedekleme ve şifreli bulut yedeği',
-        'İnternetsiz (offline-first) çalışma ve ömür boyu veri erişimi',
+        'QR hazır, düzenlenebilir ödeme talebi ve hatırlatma mesajları',
+        'Konsantrasyon analizi: en yüksek bakiye, en hızlı artan, risk puanı yüksek vb. carilerin ilk 10 / %10–20 dilimlerinde incelenmesi',
+        '5 boyutlu finansal analiz: yüksek bakiye, hızlı artış, geciken, hareketsiz ve gelecek nakit akışı',
+        'Otomatik yerel yedekleme ve şifreli sunucu yedeği',
+        'İnternet kesintilerinde temel işlemlerin sürmesi',
+        'Lisans kontrolü, dosya sağlığı kontrolü ve sunucu yedeği için internet gerekir',
+        'Lisans bitse de temel finansal/cari işlemler (yeni kayıt dahil) ve veri erişimi sürer',
+        'Demo modu: örnek verilerle, sunucuda yedek hariç premium deneyim',
       ],
       publisher: { '@id': orgId },
       offers: [
@@ -152,6 +172,24 @@ const webPageSchema =
       }
     : null;
 
+const itemListSchema =
+  itemList && itemList.items.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        '@id': `${currentUrl}#itemlist`,
+        ...(itemList.name ? { name: itemList.name } : {}),
+        numberOfItems: itemList.items.length,
+        itemListElement: itemList.items.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          url: absoluteUrl(item.url, site),
+          ...(item.description ? { description: item.description } : {}),
+        })),
+      }
+    : null;
+
 const schemas = [
   organization,
   website,
@@ -159,6 +197,7 @@ const schemas = [
   breadcrumbSchema,
   articleSchema,
   webPageSchema,
+  itemListSchema,
   faqSchema,
 ].filter(Boolean);
 

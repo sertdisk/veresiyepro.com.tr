@@ -9,18 +9,17 @@ import { LINKS } from '../../data/site';
   <div class="container faq__inner">
     <div class="faq__aside">
       <SectionHeading
-        index="10"
+        index="11"
         eyebrow="Aklınıza takılanlar"
         title="Veresiye programı hakkında sıkça sorulanlar"
       />
       <p class="faq__aside-text">
-        Aradığınız yanıt burada yoksa yardım merkezindeki adım adım kılavuzlara göz atın veya
-        doğrudan bize yazın.
+        Aradığınız yanıt burada yoksa doğrudan bize yazın.
       </p>
       <div class="faq__aside-links">
-        <a href="/yardim/">
-          <Icon name="ledger" size={16} />
-          Yardım merkezi
+        <a href="/indir/">
+          <Icon name="download" size={16} />
+          Demo ve indirme
         </a>
         <a href={`mailto:${LINKS.contactEmail}`}>
           <Icon name="chat" size={16} />
@@ -55,6 +54,7 @@ import { LINKS } from '../../data/site';
   .faq {
     padding-block: var(--space-9);
     background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
   }
 
   .faq__inner {
@@ -151,7 +151,7 @@ import { LINKS } from '../../data/site';
     font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--color-accent);
+    color: var(--color-primary);
     font-variant-numeric: tabular-nums;
   }
 

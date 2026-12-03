@@ -1,0 +1,273 @@
+---
+/**
+ * Ana sayfa kapanışı: FinalCta ile footer arasında kompakt iş ortaklığı alanı.
+ * Üç program tek panel içinde, eşit ritimli sütunlar olarak sunulur.
+ */
+import Icon from './Icon.astro';
+import { PARTNER_PROGRAMS } from '../../data/marketing';
+---
+
+<section class="partners" aria-labelledby="ortaklik-baslik">
+  <div class="container">
+    <div class="partners__panel">
+      <div class="partners__head">
+        <h2 class="partners__title" id="ortaklik-baslik">İş ortaklığı</h2>
+        <p class="partners__note">Program koşulları başvuru sırasında iletilir.</p>
+      </div>
+
+      <ul class="partners__list">
+        {
+          PARTNER_PROGRAMS.map((program) => (
+            <li class="partners__item">
+              <div class="partners__top">
+                <span class="partners__icon" aria-hidden="true">
+                  <Icon name={program.icon} size={18} />
+                </span>
+                <p class="partners__role">{program.role}</p>
+              </div>
+              <h3 class="partners__card-title">{program.title}</h3>
+              <p class="partners__text">{program.text}</p>
+              <a class="partners__link" href={program.href} aria-label={program.linkAria}>
+                {program.linkLabel}
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-5);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    background:
+      radial-gradient(760px 300px at 88% 0%, rgb(6 182 212 / 0.09), transparent 62%),
+      linear-gradient(180deg, #081735 0%, #050f26 100%);
+    color: rgb(226 234 248 / 0.76);
+  }
+
+  .partners__panel {
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .partners__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-3) var(--space-5);
+    border-bottom: 1px solid rgb(255 255 255 / 0.09);
+  }
+
+  .partners__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .partners__title::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .partners__note {
+    flex: none;
+    max-width: 32ch;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    text-align: right;
+    color: rgb(226 234 248 / 0.55);
+    overflow-wrap: anywhere;
+  }
+
+  .partners__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .partners__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .partners__item + .partners__item {
+    border-left: 1px solid rgb(255 255 255 / 0.09);
+  }
+
+  .partners__top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .partners__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 8px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.05);
+    color: var(--color-cyan-300);
+  }
+
+  .partners__role {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(226 234 248 / 0.58);
+    overflow-wrap: anywhere;
+  }
+
+  .partners__card-title {
+    margin-top: 0.55rem;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .partners__text {
+    margin-top: 0.3rem;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: rgb(226 234 248 / 0.66);
+    overflow-wrap: anywhere;
+  }
+
+  .partners__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-cyan-300);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .partners__link :global(svg) {
+    flex: none;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .partners__link:hover,
+  .partners__link:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .partners__link:hover :global(svg) {
+    transform: translateX(2px);
+  }
+
+  /* 801px ve üzeri masaüstü görünümü değişmez; yığılma 800px'te başlar. */
+  @media (max-width: 800px) {
+    .partners__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .partners__item {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .partners__item + .partners__item {
+      border-left: 0;
+      border-top: 1px solid rgb(255 255 255 / 0.09);
+    }
+
+    .partners__top {
+      gap: 0.5rem;
+    }
+
+    .partners__icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+    }
+
+    .partners__role {
+      font-size: 0.625rem;
+    }
+
+    .partners__card-title {
+      margin-top: 0.4rem;
+    }
+
+    .partners__text {
+      margin-top: 0.2rem;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .partners__link {
+      padding-top: 0.45rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+  }
+
+  /* Başlık ve not yalnızca 640px ve altında alt alta geçer. */
+  @media (max-width: 640px) {
+    .partners__head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .partners__note {
+      max-width: 48ch;
+      text-align: left;
+    }
+  }
+
+  /* Mobilde dış boşluk ve başlık iç boşluğu sıkılaşır; kart padding'i 800px
+     kuralıyla aynı kalır. */
+  @media (max-width: 480px) {
+    .partners {
+      padding-block: var(--space-3);
+    }
+
+    .partners__head {
+      padding: var(--space-2) var(--space-4);
+    }
+  }
+</style>

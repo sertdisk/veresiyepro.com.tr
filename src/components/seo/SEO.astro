@@ -5,6 +5,8 @@ import { clampDescription } from '../../utils/seo';
 interface Props {
   title: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   image?: string;
   imageAlt?: string;
   /** Görselin gerçek boyutları; bilinmiyorsa (ör. içerik kapağı) gönderilmez. */
@@ -22,6 +24,8 @@ interface Props {
 const {
   title,
   description = SITE.description,
+  ogTitle,
+  ogDescription,
   image = SITE.defaultImage,
   imageAlt = SITE.defaultImageAlt,
   imageWidth: imageWidthProp,
@@ -50,7 +54,9 @@ const canonicalURL =
       : new URL(Astro.url.pathname, site);
 const imageSrc = new URL(image, site).toString();
 const metaDescription = clampDescription(description);
+const socialDescription = ogDescription ? clampDescription(ogDescription) : metaDescription;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const socialTitle = ogTitle ?? fullTitle;
 ---
 
 <title>{fullTitle}</title>
@@ -68,8 +74,8 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 }
 
 <meta property="og:type" content={type} />
-<meta property="og:title" content={fullTitle} />
-<meta property="og:description" content={metaDescription} />
+<meta property="og:title" content={socialTitle} />
+<meta property="og:description" content={socialDescription} />
 <meta property="og:image" content={imageSrc} />
 <meta property="og:image:alt" content={imageAlt} />
 {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
@@ -90,8 +96,8 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 {type === 'article' && <meta property="article:author" content={author ?? SITE.name} />}
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={fullTitle} />
-<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:title" content={socialTitle} />
+<meta name="twitter:description" content={socialDescription} />
 <meta name="twitter:image" content={imageSrc} />
 <meta name="twitter:image:alt" content={imageAlt} />
 <link rel="sitemap" href="/sitemap-index.xml" />

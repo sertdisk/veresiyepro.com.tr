@@ -42,6 +42,9 @@ jobs:
       - name: SEO audit
         run: npm run audit
 
+      - name: Content gate
+        run: npm run content:check
+
       - name: Upload build artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -52,7 +55,7 @@ jobs:
   deploy:
     name: Deploy (SFTP)
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' && vars.CONTENT_APPROVED == 'true'
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -113,6 +116,6 @@ jobs:
             set net:timeout 20;
             set net:max-retries 2;
             set sftp:connect-program '$connect_program';
-            mirror -R --delete --parallel=4 --verbose dist/ \"$SFTP_REMOTE_DIR\";
+            mirror -R --delete --exclude-glob='indir/*.exe' --parallel=4 --verbose dist/ \"$SFTP_REMOTE_DIR\";
             bye
           "

@@ -1,0 +1,101 @@
+<figure class="analysis-shot">
+  <div class="analysis-shot__frame">
+    <img
+      src="/images/screenshots/finansal-analiz-dar.webp"
+      srcset="/images/screenshots/finansal-analiz-dar-480.webp 480w, /images/screenshots/finansal-analiz-dar-768.webp 768w, /images/screenshots/finansal-analiz-dar.webp 1148w"
+      sizes="(max-width: 900px) 100vw, 48vw"
+      width="1148"
+      height="866"
+      alt="Veresiye Pro finansal analiz ekranı: yüksek bakiyelerin yoğunluğu, bakiye dağılımı, risk skoru ve limit kullanımı."
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="analysis-shot__strip">
+    <img
+      src="/images/screenshots/cari-on-analiz.webp"
+      srcset="/images/screenshots/cari-on-analiz-480.webp 480w, /images/screenshots/cari-on-analiz-768.webp 768w, /images/screenshots/cari-on-analiz.webp 1373w"
+      sizes="(max-width: 900px) 100vw, 60vw"
+      width="1373"
+      height="183"
+      alt="Cari ön analiz şeridi: toplam borç, risk puanı, trend ve ortalama vade bilgisi."
+      loading="lazy"
+      decoding="async"
+    />
+    <p class="analysis-shot__strip-label">Cari ön analiz şeridi</p>
+  </div>
+
+  <figcaption class="analysis-shot__caption">
+    Gerçek uygulama ekranı — demo verileriyle.
+  </figcaption>
+</figure>
+
+<style>
+  .analysis-shot {
+    margin: 0;
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .analysis-shot__frame {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 30px 70px -36px rgb(9 24 56 / 0.5);
+  }
+
+  .analysis-shot__frame img,
+  .analysis-shot__strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .analysis-shot__strip {
+    position: relative;
+    margin-top: 0.9rem;
+    padding: 0.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 40px -30px rgb(9 24 56 / 0.45);
+  }
+
+  .analysis-shot__strip img {
+    border-radius: 8px;
+  }
+
+  .analysis-shot__strip-label {
+    margin: 0.35rem 0.35rem 0.15rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .analysis-shot__caption {
+    margin-top: 0.7rem;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 1000px) {
+    .analysis-shot {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .analysis-shot__frame {
+      border-radius: 10px;
+    }
+
+    .analysis-shot__strip {
+      margin-top: 0.6rem;
+    }
+  }
+</style>

@@ -26,12 +26,24 @@ export type WebPageInput = {
   url?: string;
 };
 
+export type ItemListEntry = {
+  name: string;
+  url: string;
+  description?: string;
+};
+
+export type ItemListInput = {
+  name?: string;
+  items: ItemListEntry[];
+};
+
 export type StructuredDataInput = {
   softwareApplication?: boolean;
   faq?: { question: string; answer: string }[];
   breadcrumbs?: Breadcrumb[];
   article?: ArticleInput;
   webPage?: WebPageInput;
+  itemList?: ItemListInput;
 };
 
 /** Görünür breadcrumb listesini şema girdisine çevirir. */

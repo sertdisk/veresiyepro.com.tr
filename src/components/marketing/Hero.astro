@@ -2,6 +2,7 @@
 import Button from '../ui/Button.astro';
 import Icon from './Icon.astro';
 import AppMockup from './AppMockup.astro';
+import HeroFloatCard from './HeroFloatCard.astro';
 import { LINKS, SITE } from '../../data/site';
 ---
 
@@ -14,54 +15,48 @@ import { LINKS, SITE } from '../../data/site';
     <div class="m-hero__copy">
       <p class="m-hero__eyebrow">
         <span class="m-hero__pulse" aria-hidden="true"></span>
-        Windows 10 &amp; 11 · Offline-first veresiye programı
+        Profesyonel Masaüstü Veresiye Programı
       </p>
 
       <h1 class="m-hero__title">
-        Veresiyenizi kaydetmeyin,{' '}
-        <em>akılla yönetin.</em>
+        Veresiyenizi{' '}
+        <em>daha kazançlı hale getirin</em>
       </h1>
 
       <p class="m-hero__lead">
-        <strong>Veresiye Pro</strong>, Windows için çalışan offline-first bir veresiye ve cari hesap
-        programıdır. Geçmiş kayıt yığınında kaybolmak yerine, <strong>gecikmiş ve bugün yapılması
-        gereken işlemleri</strong> önünüze koyar.
+        <strong>Veresiye Pro</strong>; geçmiş kayıt yığınında kaybolmak yerine{' '}
+        <strong>gecikmiş ve bugün yapılması gereken işlemleri</strong> önünüze koyar.
+        Tahsilat/ödeme verimini artıran özellikleriyle kazancınızı artırmaya odaklanmanızı sağlar.
       </p>
 
       <div class="m-hero__actions">
-        <Button variant="primary" size="lg" href={LINKS.panelSignup} external>
-          Premium Lisansı Satın Al
-          <Icon name="arrow-right" size={17} />
-        </Button>
-        <Button variant="glass" size="lg" href={LINKS.download} external>
+        <Button variant="primary" size="lg" href={LINKS.downloadPage}>
           <Icon name="download" size={17} />
-          Windows için İndir
+          Ücretsiz indir
         </Button>
       </div>
 
       <ul class="m-hero__proof">
-        <li><Icon name="check" size={14} strokeWidth={2.2} /> İnternetsiz çalışır</li>
-        <li><Icon name="check" size={14} strokeWidth={2.2} /> Windows 10 &amp; 11 uyumlu</li>
-        <li><Icon name="check" size={14} strokeWidth={2.2} /> Ömür boyu veri erişimi</li>
+        <li><Icon name="check" size={14} strokeWidth={2.2} /> Gecikmiş tahsilatları görün</li>
+        <li><Icon name="check" size={14} strokeWidth={2.2} /> Bugünün işlerini kaçırmayın</li>
+        <li><Icon name="check" size={14} strokeWidth={2.2} /> Riskli carileri fark edin</li>
       </ul>
     </div>
 
     <div class="m-hero__stage">
-      <div class="m-hero__mock" aria-hidden="true">
+      <div class="m-hero__mock">
         <AppMockup />
       </div>
+      <HeroFloatCard />
       <p class="m-hero__caption">
-        Örnek arayüz: ana ekranda bekleyen işlemler, özet bakiyeler ve QR iletişim. Sayısal değerler
-        temsili demo verisidir.
+        Gerçek uygulama ekranı — demo verileriyle.
       </p>
     </div>
   </div>
 
   <div class="m-hero__foot">
     <div class="container m-hero__foot-inner">
-      <span>{SITE.keyboardCompatible}</span>
-      <span aria-hidden="true">·</span>
-      <span>İnternetsiz çalışır</span>
+      <span>{SITE.platformSummary}</span>
     </div>
   </div>
 </section>
@@ -99,8 +94,7 @@ import { LINKS, SITE } from '../../data/site';
     width: 560px;
     height: 560px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(6 182 212 / 0.28), transparent 68%);
-    filter: blur(10px);
+    background: radial-gradient(circle, rgb(6 182 212 / 0.28), rgb(6 182 212 / 0.12) 45%, transparent 72%);
     pointer-events: none;
   }
 

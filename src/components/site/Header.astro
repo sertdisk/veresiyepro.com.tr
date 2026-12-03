@@ -8,7 +8,7 @@ import { isPublished } from '../../utils/format';
 const posts = await getCollection('blog', isPublished);
 const blogHref = '/blog/';
 const navLinks: NavLink[] = posts.length
-  ? [...HEADER_NAV.slice(0, 4), { label: 'Blog', href: blogHref }, ...HEADER_NAV.slice(4)]
+  ? [...HEADER_NAV.slice(0, HEADER_NAV.length - 1), { label: 'Blog', href: blogHref }, ...HEADER_NAV.slice(-1)]
   : HEADER_NAV;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -43,12 +43,10 @@ const isActive = (link: NavLink): boolean => {
       </ul>
 
       <div class="site-nav__actions">
-        <a
-          class="site-nav__download"
-          href={LINKS.download}
-          target="_blank"
-          rel="noopener"
-          aria-label="İndir — Windows için Veresiye Pro kurulumu"
+        <Button
+          variant="primary"
+          href={LINKS.downloadPage}
+          ariaLabel="İndir — Windows kurulum ve demo sayfası"
         >
           <svg
             width="16"
@@ -66,8 +64,8 @@ const isActive = (link: NavLink): boolean => {
             <path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" />
           </svg>
           <span>İndir</span>
-        </a>
-        <Button variant="primary" href={LINKS.panelSignup} external>Premium Lisans</Button>
+        </Button>
+        <Button variant="secondary" href={LINKS.panelLogin} external>Kullanıcı Paneli</Button>
       </div>
 
       <div class="site-nav__promo">
@@ -79,7 +77,7 @@ const isActive = (link: NavLink): boolean => {
         <a class="site-nav__promo-link" href="/#bekleyen-islemler">Nasıl çalışır? →</a>
       </div>
 
-      <p class="site-nav__meta">Windows 10 &amp; 11 · İnternetsiz çalışır · Ömür boyu veri erişimi</p>
+      <p class="site-nav__meta">Windows 10/11 x64 uyumlu masaüstü cari takip - veresiye programı</p>
     </nav>
 
     <button
@@ -109,8 +107,7 @@ const isActive = (link: NavLink): boolean => {
     top: 0;
     z-index: 60;
     height: var(--header-height);
-    background: rgb(255 255 255 / 0.88);
-    backdrop-filter: blur(14px) saturate(140%);
+    background: rgb(255 255 255 / 0.96);
     border-bottom: 1px solid rgb(11 30 75 / 0.07);
     transition: box-shadow var(--duration-base) var(--ease-out);
   }
@@ -187,24 +184,6 @@ const isActive = (link: NavLink): boolean => {
     gap: var(--space-4);
   }
 
-  .site-nav__download {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding-inline: 0.3rem;
-    color: var(--color-ink);
-    font-size: var(--text-sm);
-    font-weight: 650;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .site-nav__download:hover {
-    color: var(--color-primary);
-  }
-
   .site-nav__meta {
     display: none;
   }
@@ -237,10 +216,6 @@ const isActive = (link: NavLink): boolean => {
   @media (max-width: 1080px) {
     .site-nav__list {
       gap: var(--space-4);
-    }
-
-    .site-nav__download span {
-      display: none;
     }
   }
 
@@ -307,17 +282,6 @@ const isActive = (link: NavLink): boolean => {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: var(--space-3);
-    }
-
-    .site-nav__download {
-      justify-content: center;
-      border: 1px solid var(--color-border-strong);
-      border-radius: var(--radius-pill);
-      padding-inline: 1rem;
-    }
-
-    .site-nav__download span {
-      display: inline;
     }
 
     .site-nav__meta {

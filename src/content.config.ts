@@ -27,10 +27,14 @@ const releases = defineCollection({
     canonicalURL: z.string().optional(),
     noindex: z.boolean().default(false),
     draft: z.boolean().default(false),
+    /** İçerik gerçek ürün davranışına göre gözden geçirildiyse `true` yapılır.
+     *  `scripts/content-check.mjs`, yayındaki (draft olmayan) kayıtlar için bunu zorunlu tutar. */
+    reviewed: z.boolean().default(false),
   }),
 });
 
-/** Yardım merkezi makaleleri koleksiyonu */
+/** Yardım merkezi makaleleri koleksiyonu. Makaleler aşama aşama eklenecek;
+ *  yayındaki her kayıt `reviewed: true` olana kadar content-check tarafından bloklanır. */
 const help = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/help' }),
   schema: z.object({
@@ -52,6 +56,7 @@ const help = defineCollection({
     canonicalURL: z.string().optional(),
     noindex: z.boolean().default(false),
     draft: z.boolean().default(false),
+    reviewed: z.boolean().default(false),
   }),
 });
 
@@ -68,6 +73,7 @@ const legal = defineCollection({
     canonicalURL: z.string().optional(),
     noindex: z.boolean().default(false),
     draft: z.boolean().default(false),
+    reviewed: z.boolean().default(false),
   }),
 });
 
@@ -84,6 +90,9 @@ const testimonials = defineCollection({
     order: z.number(),
     since: z.string().optional(),
     draft: z.boolean().default(false),
+    reviewed: z.boolean().default(false),
+    /** Gerçek müşteri, yayın için açık izin (consent) verdiyse `true` yapılır. */
+    consent: z.boolean().default(false),
   }),
 });
 
@@ -103,6 +112,7 @@ const blog = defineCollection({
     canonicalURL: z.string().optional(),
     noindex: z.boolean().default(false),
     draft: z.boolean().default(false),
+    reviewed: z.boolean().default(false),
   }),
 });
 
