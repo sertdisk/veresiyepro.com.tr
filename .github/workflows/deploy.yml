@@ -116,6 +116,6 @@ jobs:
             set net:timeout 20;
             set net:max-retries 2;
             set sftp:connect-program '$connect_program';
-            mirror -R --delete --exclude-glob='indir/*.exe' --parallel=4 --verbose dist/ \"$SFTP_REMOTE_DIR\";
+            mirror -R --delete --exclude-glob='indir/*.exe' --parallel=4 --verbose dist/ $SFTP_REMOTE_DIR;
             bye
           "
